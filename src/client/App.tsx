@@ -3,6 +3,8 @@ import { BASE } from './socket';
 import { Home } from './components/Home';
 import { RoomPage } from './components/RoomPage';
 import { ToastProvider } from './toast';
+import { ConfirmProvider } from './confirm';
+import { CrayonFilters } from './components/Doodle';
 
 /** Minimal router: `/landlordgame/` is home, `/landlordgame/r/CODE` is a room. */
 function parseRoute(): string | null {
@@ -24,5 +26,10 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  return <ToastProvider>{roomId ? <RoomPage key={roomId} roomId={roomId} /> : <Home />}</ToastProvider>;
+  return (
+    <ToastProvider>
+      <CrayonFilters />
+      <ConfirmProvider>{roomId ? <RoomPage key={roomId} roomId={roomId} /> : <Home />}</ConfirmProvider>
+    </ToastProvider>
+  );
 }

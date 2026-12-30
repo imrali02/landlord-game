@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <filter id="f" x="0" y="0" width="120" height="120" filterUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="3" seed="3" stitchTiles="stitch" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#f)" fill="none" stroke="#fffdf5">
+    <path stroke-width="4" opacity=".42" d="M-140,125 L-10,-5 M-120,125 L10,-5 M-100,125 L30,-5 M-80,125 L50,-5 M-60,125 L70,-5 M-40,125 L90,-5 M-20,125 L110,-5 M0,125 L130,-5 M20,125 L150,-5 M40,125 L170,-5 M60,125 L190,-5 M80,125 L210,-5 M100,125 L230,-5 M120,125 L250,-5"/>
+    <path stroke-width="1.8" opacity=".6" d="M-130,125 L0,-5 M-110,125 L20,-5 M-90,125 L40,-5 M-70,125 L60,-5 M-50,125 L80,-5 M-30,125 L100,-5 M-10,125 L120,-5 M10,125 L140,-5 M30,125 L160,-5 M50,125 L180,-5 M70,125 L200,-5 M90,125 L220,-5 M110,125 L240,-5 M130,125 L260,-5"/>
+  </g>
+</svg>

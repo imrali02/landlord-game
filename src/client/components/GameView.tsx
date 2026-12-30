@@ -4,11 +4,13 @@ import { playerById } from '../../shared/rules';
 import type { GameState } from '../../shared/types';
 import { money } from '../format';
 import { BASE, roomUrl } from '../socket';
+import { useConfirm } from '../confirm';
 import { useToast } from '../toast';
 import type { RoomHandle } from '../useRoom';
 import { Board } from './Board';
 import { Chat } from './Chat';
 import { Dice } from './Dice';
+import { Doodle } from './Doodle';
 import { PlayersPanel, TradesList } from './PlayersPanel';
 import { PropertyModal } from './PropertyModal';
 import { TradeModal } from './TradeModal';
@@ -22,6 +24,7 @@ export function GameView({ room, state }: { room: RoomHandle; state: GameState }
   const current = playerById(state, state.turn?.playerId);
   const myTurn = !!me && current?.id === me.id && state.phase === 'playing';
   const toast = useToast();
+  const confirm = useConfirm();
   const closeTile = useCallback(() => setTile(null), []);
   const closeTrade = useCallback(() => setTradeWith(null), []);
 
@@ -40,9 +43,9 @@ export function GameView({ room, state }: { room: RoomHandle; state: GameState }
     prevIncoming.current = incoming;
   }, [incoming, toast]);
 
-  const leave = () => {
+  const leave = async () => {
     if (me && !me.bankrupt && state.phase === 'playing') {
-      if (!confirm('Leave the game? You will go bankrupt and your properties return to the bank.')) return;
+      if (!(await confirm('Leave the game? You will go bankrupt and your properties return to the bank.', 'Leave game'))) return;
       act({ type: 'bankrupt' }).then(() => (location.href = BASE));
     } else location.href = BASE;
   };
@@ -61,7 +64,7 @@ export function GameView({ room, state }: { room: RoomHandle; state: GameState }
       <aside className="side pane-left">
         <div className="side-head">
           <a href={BASE} className="brand small">
-            <span className="brand-mark">🏠</span>
+            <span className="brand-mark"><Doodle icon="🏠" /></span>
             <span>Landlord</span>
           </a>
           <button className="btn btn-sm btn-ghost" onClick={copyLink} title="Copy room link">
@@ -82,7 +85,7 @@ export function GameView({ room, state }: { room: RoomHandle; state: GameState }
             <Dice dice={state.turn?.dice ?? null} rollId={state.turn?.rollId ?? 0} />
             {state.settings.vacationCash && state.vacationPot > 0 && (
               <div className="pot" title="Vacation pot">
-                🏖️ {money(state.vacationPot)}
+                <Doodle icon="🏖️" /> {money(state.vacationPot)}
               </div>
             )}
           </div>
@@ -119,7 +122,7 @@ function LastCard({ state }: { state: GameState }) {
   return (
     <div className={`card-pop ${card.deck}`} onClick={() => setVisible(null)}>
       <div className="card-deck">
-        {card.deck === 'surprise' ? '❓ Surprise' : '🎁 Treasure'} · {who?.name}
+        <Doodle icon={card.deck === 'surprise' ? '❓' : '🎁'} /> {card.deck === 'surprise' ? 'Surprise' : 'Treasure'} · {who?.name}
       </div>
       <div className="card-text">{card.text}</div>
     </div>

@@ -106,13 +106,13 @@ function TradeSide({
         </label>
       )}
       <div className="trade-tiles">
-        {tiles.length === 0 && <p className="muted small">No tradable properties. Properties in a country with houses can't be traded.</p>}
+        {tiles.length === 0 && <p className="muted small">No tradable properties. Properties in a state with houses can't be traded.</p>}
         {tiles.map((id) => {
           const t = BOARD[id];
           return (
             <label key={id} className={`trade-tile ${side.tiles.has(id) ? 'on' : ''}`}>
               <input type="checkbox" checked={side.tiles.has(id)} onChange={() => toggle(id)} />
-              <span className="chip-dot" style={{ background: t.country ? COUNTRIES[t.country].color : '#94a3b8' }} />
+              <span className="chip-dot" style={{ backgroundColor: t.country ? COUNTRIES[t.country].color : '#94a3b8' }} />
               <span className="grow">{t.name}</span>
               {state.tiles[id].mortgaged && <span className="muted tiny">mortgaged</span>}
             </label>

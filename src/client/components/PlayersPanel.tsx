@@ -1,7 +1,9 @@
 import { BOARD, COUNTRIES } from '../../shared/board';
 import { netWorth, playerById, totalDebt } from '../../shared/rules';
 import type { Action, GameState, Trade, TradeOffer } from '../../shared/types';
+import { useConfirm } from '../confirm';
 import { money } from '../format';
+import { Doodle } from './Doodle';
 
 const chipColor = (id: number) => {
   const t = BOARD[id];
@@ -22,6 +24,7 @@ export function PlayersPanel({
   onShowTile: (id: number) => void;
   onTrade: (targetId: string) => void;
 }) {
+  const confirm = useConfirm();
   const me = playerById(state, playerId);
   const isHost = playerId === state.hostId;
   const playing = state.phase === 'playing';
@@ -37,7 +40,7 @@ export function PlayersPanel({
         return (
           <div key={p.id} className={`player ${active ? 'active' : ''} ${p.bankrupt ? 'out' : ''}`}>
             <div className="player-top">
-              <span className="token-dot" style={{ background: p.color }}>
+              <span className="token-dot" style={{ backgroundColor: p.color }}>
                 {p.name[0]?.toUpperCase()}
               </span>
               <div className="player-name">
@@ -46,9 +49,9 @@ export function PlayersPanel({
                   {p.id === playerId && <span className="muted"> (you)</span>}
                 </span>
                 <span className="player-tags">
-                  {p.id === state.hostId && <span title="Host">👑</span>}
-                  {p.inPrison && <span title="In prison">🔒</span>}
-                  {p.pardons > 0 && <span title="Pardon cards">🎫{p.pardons > 1 ? `×${p.pardons}` : ''}</span>}
+                  {p.id === state.hostId && <span title="Host"><Doodle icon="👑" /></span>}
+                  {p.inPrison && <span title="In prison"><Doodle icon="🔒" /></span>}
+                  {p.pardons > 0 && <span title="Pardon cards"><Doodle icon="🎫" />{p.pardons > 1 ? `×${p.pardons}` : ''}</span>}
                   {!p.connected && <span className="badge badge-warn">away</span>}
                   {p.bankrupt && <span className="badge">bankrupt</span>}
                 </span>
@@ -65,7 +68,7 @@ export function PlayersPanel({
                   <button
                     key={id}
                     className={`chip ${state.tiles[id].mortgaged ? 'mortgaged' : ''}`}
-                    style={{ background: chipColor(id) }}
+                    style={{ backgroundColor: chipColor(id) }}
                     title={`${BOARD[id].name}${state.tiles[id].mortgaged ? ' (mortgaged)' : ''}`}
                     onClick={() => onShowTile(id)}
                   >
@@ -84,10 +87,10 @@ export function PlayersPanel({
                 {isHost && (
                   <button
                     className="btn btn-sm btn-ghost"
-                    onClick={() =>
-                      confirm(`Remove ${p.name}? Their properties go back to the bank.`) &&
-                      act({ type: 'kick', playerId: p.id })
-                    }
+                    onClick={async () => {
+                      if (await confirm(`Remove ${p.name}? Their properties go back to the bank.`, 'Remove'))
+                        act({ type: 'kick', playerId: p.id });
+                    }}
                   >
                     Remove
                   </button>

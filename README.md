@@ -20,7 +20,7 @@ The server owns all game state. Clients send intents (`roll`, `buy`, `bid`, …)
 ## Layout
 
 ```
-src/shared/board.ts    ← board tiles, countries, prices, rents, default settings (edit this to change the map)
+src/shared/board.ts    ← board tiles, US states, prices, rents, default settings (edit this to change the map)
 src/shared/types.ts    ← GameState / Action types shared by client and server
 src/shared/rules.ts    ← rent and "can I build/mortgage/trade?" rules (used by both sides)
 src/server/game.ts     ← the game engine (turns, movement, money, auctions, trades, bankruptcy)
@@ -45,7 +45,8 @@ To test multiplayer on one machine, open the game at `localhost` in one tab and 
 ## Common changes
 
 - **Rename cities or change prices/rents:** edit `BOARD` in `src/shared/board.ts`.
-- **Add/replace a country:** add it to `CountryId` in `types.ts`, `COUNTRIES` in `board.ts`, and a flag in `src/client/components/Flag.tsx`.
+- **Add/replace a US state** (called "country" in code)**:** add it to `CountryId` in `types.ts`, `COUNTRIES` in `board.ts`, and a flag in `src/client/components/Flag.tsx`.
+- **Change the crayon look:** colors and shared box styles are at the top of `src/client/styles.css`, outlines and textures are SVGs in `src/client/crayon/`, and the tile drawings are in `src/client/components/Doodle.tsx` (keyed by the tile's emoji; an emoji without a drawing is shown as is).
 - **New card:** add an entry to `SURPRISE` or `TREASURE` in `src/server/cards.ts` using the `CardApi` helpers.
 - **New house rule:** add a field to `Settings` (`types.ts`) and `DEFAULT_SETTINGS` (`board.ts`), honour it in `game.ts`/`rules.ts`, and add a toggle in `Lobby.tsx`.
 - **New player action:** add it to the `Action` union, handle it in `Game.handle`, and call `act({ type: ... })` from the UI.

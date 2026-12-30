@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { BAIL, BOARD } from '../../shared/board';
 import { playerById, totalDebt } from '../../shared/rules';
 import type { Action, GameState } from '../../shared/types';
+import { useConfirm } from '../confirm';
 import { money } from '../format';
 import { clock } from '../useRoom';
+import { Doodle } from './Doodle';
 
 /** The context-sensitive controls: roll, buy, bid, end turn, pay debts. */
 export function TurnPanel({
@@ -22,6 +24,7 @@ export function TurnPanel({
   const current = playerById(state, t?.playerId);
   const mine = !!me && t?.playerId === me.id && !me.bankrupt;
   const [busy, setBusy] = useState(false);
+  const confirm = useConfirm();
 
   const run = async (a: Action) => {
     setBusy(true);
@@ -33,7 +36,7 @@ export function TurnPanel({
     const winner = playerById(state, state.winner);
     return (
       <div className="turn-panel">
-        <div className="winner">🏆 {winner ? `${winner.name} wins!` : 'Game over'}</div>
+        <div className="winner"><Doodle icon="🏆" /> {winner ? `${winner.name} wins!` : 'Game over'}</div>
         {playerId === state.hostId ? (
           <button className="btn btn-primary" onClick={() => run({ type: 'rematch' })}>
             Play again
@@ -59,7 +62,9 @@ export function TurnPanel({
           the cash. It is paid automatically once you have enough.
           <button
             className="btn btn-danger btn-sm"
-            onClick={() => confirm('Declare bankruptcy? You will be out of the game.') && run({ type: 'bankrupt' })}
+            onClick={async () => {
+              if (await confirm('Declare bankruptcy? You will be out of the game.', 'Declare bankruptcy')) run({ type: 'bankrupt' });
+            }}
           >
             Declare bankruptcy
           </button>
@@ -68,7 +73,7 @@ export function TurnPanel({
 
       {!mine && (
         <p className="turn-status">
-          <span className="token-dot sm" style={{ background: current.color }} />
+          <span className="token-dot sm" style={{ backgroundColor: current.color }} />
           {current.name}
           {t.stage === 'buy' ? ` is deciding on ${tile.name}` : current.connected ? "'s turn" : "'s turn (away)"}
         </p>
@@ -78,7 +83,7 @@ export function TurnPanel({
         <div className="actions">
           {me!.inPrison && <p className="muted small">You're in prison (try {me!.prisonTurns + 1} of 3). Roll doubles to escape.</p>}
           <button className="btn btn-primary btn-lg" disabled={busy || debt > 0} onClick={() => run({ type: 'roll' })}>
-            🎲 {t.rollAgain ? 'Roll again' : 'Roll dice'}
+            <Doodle icon="🎲" /> {t.rollAgain ? 'Roll again' : 'Roll dice'}
           </button>
           {me!.inPrison && (
             <div className="row">

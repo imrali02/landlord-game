@@ -6,12 +6,13 @@ import { BASE, roomUrl, storage } from '../socket';
 import { useToast } from '../toast';
 import type { RoomHandle } from '../useRoom';
 import { Chat } from './Chat';
+import { Doodle } from './Doodle';
 
 const TOGGLES: { key: keyof Settings; label: string; hint: string }[] = [
   { key: 'auctions', label: 'Auctions', hint: 'If the lander skips a property, everyone can bid on it' },
   { key: 'vacationCash', label: 'Vacation cash', hint: 'Taxes and fees build a pot; landing on Vacation wins it' },
-  { key: 'doubleRentOnSet', label: 'Double rent on full country', hint: 'Owning every city in a country doubles its base rent' },
-  { key: 'evenBuild', label: 'Even building', hint: 'Houses must be built and sold evenly across a country' },
+  { key: 'doubleRentOnSet', label: 'Double rent on full state', hint: 'Owning every city in a state doubles its base rent' },
+  { key: 'evenBuild', label: 'Even building', hint: 'Houses must be built and sold evenly across a state' },
   { key: 'noRentInPrison', label: 'No rent in prison', hint: 'Owners in prison cannot collect rent' },
   { key: 'randomOrder', label: 'Random turn order', hint: 'Shuffle who goes first when the game starts' },
 ];
@@ -46,7 +47,7 @@ export function Lobby({ room, state }: { room: RoomHandle; state: GameState }) {
     <main className="lobby">
       <header className="lobby-head">
         <a href={BASE} className="brand small">
-          <span className="brand-mark">🏠</span>
+          <span className="brand-mark"><Doodle icon="🏠" /></span>
           <span>Landlord</span>
         </a>
         <div className="room-code">
@@ -65,7 +66,7 @@ export function Lobby({ room, state }: { room: RoomHandle; state: GameState }) {
           <ul className="lobby-players">
             {state.players.map((p) => (
               <li key={p.id}>
-                <span className="token-dot" style={{ background: p.color }}>
+                <span className="token-dot" style={{ backgroundColor: p.color }}>
                   {p.name[0]?.toUpperCase()}
                 </span>
                 <span className="grow">
@@ -93,7 +94,7 @@ export function Lobby({ room, state }: { room: RoomHandle; state: GameState }) {
                     <button
                       key={c}
                       className={`swatch ${me.color === c ? 'selected' : ''}`}
-                      style={{ background: c }}
+                      style={{ backgroundColor: c }}
                       disabled={taken}
                       aria-label={`Color ${c}${taken ? ' (taken)' : ''}`}
                       onClick={() => act({ type: 'setColor', color: c })}

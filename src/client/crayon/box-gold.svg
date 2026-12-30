@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <filter id="f" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox">
+    <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#f)">
+    <rect width="120" height="120" fill="none"/>
+    <g fill="none" stroke="#e08a00" stroke-linecap="round">
+      <path stroke-width="6" d="M5,12 C35,6 80,15 115,8 M110,4 C105,40 114,80 109,116 M116,109 C80,115 40,105 4,111 M10,117 C15,80 6,40 12,5"/>
+      <path stroke-width="3" opacity=".55" d="M9,7 C40,14 85,5 111,13 M114,9 C113,45 105,80 113,111 M112,113 C75,106 45,115 9,107 M7,111 C7,75 14,45 7,9"/>
+    </g>
+  </g>
+</svg>

@@ -10,6 +10,7 @@ import {
 } from '../../shared/rules';
 import type { Action, GameState } from '../../shared/types';
 import { money } from '../format';
+import { Doodle } from './Doodle';
 import { Flag } from './Flag';
 import { Modal } from './Modal';
 
@@ -53,9 +54,9 @@ export function PropertyModal({
   return (
     <Modal onClose={onClose} label={def.name}>
       <div className="deed">
-        <div className="deed-head" style={{ background: header }}>
-          {def.country ? <Flag country={def.country} width={40} /> : <span className="deed-icon">{def.icon}</span>}
-          <div>
+        <div className="deed-head" style={{ backgroundColor: header }}>
+          {def.country ? <Flag country={def.country} width={40} /> : <span className="deed-icon"><Doodle icon={def.icon} /></span>}
+          <div className="deed-label">
             <div className="deed-group">{groupLabel}</div>
             <h2>{def.name}</h2>
           </div>
@@ -75,7 +76,7 @@ export function PropertyModal({
                     </tr>
                     {state.settings.doubleRentOnSet && (
                       <tr>
-                        <td>With whole country</td>
+                        <td>With whole state</td>
                         <td>{money(def.rent![0] * 2)}</td>
                       </tr>
                     )}

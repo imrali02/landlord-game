@@ -1,18 +1,19 @@
 // Types shared by the server (authoritative game engine) and the React client.
 
 export type TileType =
-  | 'start'
-  | 'property'
-  | 'airport'
-  | 'utility'
-  | 'tax'
-  | 'surprise'
-  | 'treasure'
-  | 'prison'
-  | 'vacation'
-  | 'gotoprison';
+  | "start"
+  | "property"
+  | "airport"
+  | "utility"
+  | "tax"
+  | "surprise"
+  | "treasure"
+  | "prison"
+  | "vacation"
+  | "gotoprison";
 
-export type CountryId = 'palestine' | 'pakistan' | 'italy' | 'germany' | 'china' | 'france' | 'uk' | 'usa';
+/** US state that a city belongs to. Named "country" in code because "state" means game state. */
+export type CountryId = "ow" | "pa" | "oh" | "de" | "md" | "co" | "ca" | "ny";
 
 export interface TileDef {
   id: number;
@@ -38,9 +39,9 @@ export interface Settings {
   vacationCash: boolean;
   /** Owners in prison cannot collect rent. */
   noRentInPrison: boolean;
-  /** Houses must be built and sold evenly across a country. */
+  /** Houses must be built and sold evenly across a US state. */
   evenBuild: boolean;
-  /** Base rent doubles when one player owns a whole country. */
+  /** Base rent doubles when one player owns a whole US state. */
   doubleRentOnSet: boolean;
   /** Shuffle the turn order when the game starts. */
   randomOrder: boolean;
@@ -82,7 +83,7 @@ export interface TileState {
  * auction – an auction is running
  * end     – current player may manage properties, then end the turn
  */
-export type Stage = 'roll' | 'buy' | 'auction' | 'end';
+export type Stage = "roll" | "buy" | "auction" | "end";
 
 export interface Turn {
   playerId: string;
@@ -135,7 +136,7 @@ export interface ChatMsg {
 }
 
 export interface CardDraw {
-  deck: 'surprise' | 'treasure';
+  deck: "surprise" | "treasure";
   text: string;
   playerId: string;
   id: number;
@@ -150,7 +151,7 @@ export interface Move {
   id: number;
 }
 
-export type Phase = 'lobby' | 'playing' | 'ended';
+export type Phase = "lobby" | "playing" | "ended";
 
 export interface GameState {
   roomId: string;
@@ -174,28 +175,28 @@ export interface GameState {
 }
 
 export type Action =
-  | { type: 'start' }
-  | { type: 'updateSettings'; settings: Partial<Settings> }
-  | { type: 'setColor'; color: string }
-  | { type: 'kick'; playerId: string }
-  | { type: 'roll' }
-  | { type: 'buy' }
-  | { type: 'decline' }
-  | { type: 'bid'; amount: number }
-  | { type: 'endTurn' }
-  | { type: 'payBail' }
-  | { type: 'usePardon' }
-  | { type: 'build'; tileId: number }
-  | { type: 'sell'; tileId: number }
-  | { type: 'mortgage'; tileId: number }
-  | { type: 'unmortgage'; tileId: number }
-  | { type: 'proposeTrade'; to: string; give: TradeOffer; get: TradeOffer }
-  | { type: 'acceptTrade'; tradeId: string }
-  | { type: 'declineTrade'; tradeId: string }
-  | { type: 'cancelTrade'; tradeId: string }
-  | { type: 'payDebts' }
-  | { type: 'bankrupt' }
-  | { type: 'rematch' };
+  | { type: "start" }
+  | { type: "updateSettings"; settings: Partial<Settings> }
+  | { type: "setColor"; color: string }
+  | { type: "kick"; playerId: string }
+  | { type: "roll" }
+  | { type: "buy" }
+  | { type: "decline" }
+  | { type: "bid"; amount: number }
+  | { type: "endTurn" }
+  | { type: "payBail" }
+  | { type: "usePardon" }
+  | { type: "build"; tileId: number }
+  | { type: "sell"; tileId: number }
+  | { type: "mortgage"; tileId: number }
+  | { type: "unmortgage"; tileId: number }
+  | { type: "proposeTrade"; to: string; give: TradeOffer; get: TradeOffer }
+  | { type: "acceptTrade"; tradeId: string }
+  | { type: "declineTrade"; tradeId: string }
+  | { type: "cancelTrade"; tradeId: string }
+  | { type: "payDebts" }
+  | { type: "bankrupt" }
+  | { type: "rematch" };
 
 export interface JoinResult {
   ok: boolean;

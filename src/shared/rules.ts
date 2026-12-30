@@ -62,12 +62,12 @@ export function whyCannotBuild(s: GameState, playerId: string, tileId: number): 
   if (s.turn.stage === 'auction' || s.turn.stage === 'buy') return 'Finish the current decision first';
   if (!ownsWholeGroup(s, playerId, tileId)) return `You need every city in ${groupName(tileId)}`;
   const group = groupOf(tileId);
-  if (group.some((id) => s.tiles[id].mortgaged)) return 'A city in this country is mortgaged';
+  if (group.some((id) => s.tiles[id].mortgaged)) return 'A city in this state is mortgaged';
   const ts = s.tiles[tileId];
   if (ts.houses >= 5) return 'Already has a hotel';
   if (s.settings.evenBuild) {
     const min = Math.min(...group.map((id) => s.tiles[id].houses));
-    if (ts.houses > min) return 'Build evenly across the country';
+    if (ts.houses > min) return 'Build evenly across the state';
   }
   if (playerById(s, playerId)!.cash < def.houseCost!) return 'Not enough cash';
   return null;
@@ -80,7 +80,7 @@ export function whyCannotSell(s: GameState, playerId: string, tileId: number): s
   if (ts.houses <= 0) return 'No houses to sell';
   if (s.settings.evenBuild) {
     const max = Math.max(...groupOf(tileId).map((id) => s.tiles[id].houses));
-    if (ts.houses < max) return 'Sell evenly across the country';
+    if (ts.houses < max) return 'Sell evenly across the state';
   }
   return null;
 }
@@ -89,7 +89,7 @@ export function whyCannotMortgage(s: GameState, playerId: string, tileId: number
   const base = baseOwnership(s, playerId, tileId);
   if (base) return base;
   if (s.tiles[tileId].mortgaged) return 'Already mortgaged';
-  if (groupOf(tileId).some((id) => s.tiles[id].houses > 0)) return 'Sell the houses in this country first';
+  if (groupOf(tileId).some((id) => s.tiles[id].houses > 0)) return 'Sell the houses in this state first';
   return null;
 }
 

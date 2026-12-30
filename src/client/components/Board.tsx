@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { BOARD, BOARD_SIZE, COUNTRIES, PRISON_TILE } from '../../shared/board';
 import type { GameState, Player, TileDef } from '../../shared/types';
 import { money } from '../format';
+import { Doodle } from './Doodle';
 import { Flag } from './Flag';
 
 type Side = 'bottom' | 'left' | 'top' | 'right' | 'corner';
@@ -101,12 +102,12 @@ function Tile({
   return (
     <button className={cls} style={style} onClick={onClick} aria-label={def.name}>
       {band && (
-        <div className="band" style={{ background: band }}>
+        <div className="band" style={{ backgroundColor: band }}>
           <Houses n={ts?.houses ?? 0} />
         </div>
       )}
       <div className="tile-body">
-        {def.country ? <Flag country={def.country} width={20} /> : <span className="tile-icon">{def.icon}</span>}
+        {def.country ? <Flag country={def.country} width={20} /> : <span className="tile-icon"><Doodle icon={def.icon} /></span>}
         <span className="tile-name">{def.id === PRISON_TILE ? 'Prison' : def.name}</span>
         {sub && <span className="tile-sub">{sub}</span>}
         {ts?.mortgaged && <span className="mortgage-tag">Mortgaged</span>}
@@ -114,12 +115,12 @@ function Tile({
       {(visitors.length > 0 || prisoners.length > 0) && (
         <div className="tokens">
           {prisoners.map((p) => (
-            <span key={p.id} className="token jailed" style={{ background: p.color }} title={`${p.name} (in prison)`}>
+            <span key={p.id} className="token jailed" style={{ backgroundColor: p.color }} title={`${p.name} (in prison)`}>
               {p.name[0]?.toUpperCase()}
             </span>
           ))}
           {visitors.map((p) => (
-            <span key={p.id} className="token" style={{ background: p.color }} title={p.name}>
+            <span key={p.id} className="token" style={{ backgroundColor: p.color }} title={p.name}>
               {p.name[0]?.toUpperCase()}
             </span>
           ))}

@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { navigate } from '../App';
 import { createRoom, roomPath, storage } from '../socket';
 import { useToast } from '../toast';
+import { CrayonText, Doodle } from './Doodle';
 import { Flag } from './Flag';
 import type { CountryId } from '../../shared/types';
 
-const SHOWCASE: CountryId[] = ['palestine', 'pakistan', 'italy', 'germany', 'china', 'france', 'uk', 'usa'];
+const SHOWCASE: CountryId[] = ['ow', 'pa', 'oh', 'de', 'md', 'co', 'ca', 'ny'];
 
 export function Home() {
   const [name, setName] = useState(storage.name());
@@ -37,8 +38,10 @@ export function Home() {
     <main className="home">
       <div className="home-card">
         <div className="brand">
-          <span className="brand-mark">🏠</span>
-          <h1>Landlord</h1>
+          <span className="brand-mark"><Doodle icon="🏠" /></span>
+          <h1>
+            <CrayonText text="Landlord" />
+          </h1>
         </div>
         <p className="tagline">Buy cities, collect rent, and outlast your friends in this online property game.</p>
         <div className="flag-row" aria-hidden>
